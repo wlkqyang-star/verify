@@ -1,0 +1,18 @@
+Open Verify isolated installation receipt
+started_at: 2026-08-08T14:46:17Z
+finished_at: 2026-08-08T14:46:25Z
+source: fresh git archive
+environment: new Python 3.14 virtual environment
+install: python -m pip install --quiet --no-deps <fresh-source-copy>
+runtime_dependencies: 0
+console_version: open-verify 0.1.0
+outside_source_tree: yes
+client_round_trip: sealed minimal example accepted with 0 issues
+exit_code: 0
+status: PASS
+
+Prior infrastructure-invalid attempt:
+- The first packaging attempt stopped before installation because SPDX license metadata and a deprecated license classifier conflicted under current setuptools.
+- Root cause was confirmed against the packaging metadata specification.
+- Commit 402243d removed the deprecated classifier, declared license files, and added a regression test.
+- The clean installation above is the fresh scoreable result after the fix.

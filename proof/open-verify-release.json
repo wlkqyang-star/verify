@@ -1,0 +1,410 @@
+{
+  "schema_version": "1.0",
+  "subject": {
+    "name": "open-verify-source-release",
+    "version": "0.1.0",
+    "description": "Local source-release readiness on Python 3.14.",
+    "artifact": "proof/source-manifest.sha256",
+    "digest": "1855a469e20041c5e6a2c14bbe1c5f7c07515e4f876cf902b960e8dd44f913b8"
+  },
+  "result": {
+    "decision": "PASS",
+    "summary": "The scoped source release passed behavior, clean-rerun, installation, privacy, skill-format, and integrity gates.",
+    "claims": [
+      {
+        "id": "claim-validator-contract",
+        "statement": "The validator enforces the declared proof bundle contract and rejects the shipped negative cases.",
+        "status": "verified",
+        "evidence_refs": [
+          "evidence-unit-tests",
+          "evidence-clean-rerun"
+        ],
+        "test_refs": [
+          "test-unit-suite",
+          "test-clean-rerun"
+        ],
+        "constraint_refs": [
+          "constraint-source-locked"
+        ]
+      },
+      {
+        "id": "claim-installable-cli",
+        "statement": "The source installs into a clean environment with no runtime dependencies and the CLI works outside the source tree.",
+        "status": "verified",
+        "evidence_refs": [
+          "evidence-clean-install"
+        ],
+        "test_refs": [
+          "test-clean-install"
+        ],
+        "constraint_refs": [
+          "constraint-zero-runtime-dependencies"
+        ]
+      },
+      {
+        "id": "claim-publication-safe",
+        "statement": "Tracked public content passes the declared privacy, credential, branding, and generated-file scans.",
+        "status": "verified",
+        "evidence_refs": [
+          "evidence-privacy-scan",
+          "evidence-skill-validation"
+        ],
+        "test_refs": [
+          "test-privacy-scan",
+          "test-skill-format"
+        ],
+        "constraint_refs": [
+          "constraint-no-private-data",
+          "constraint-portable-skill"
+        ]
+      },
+      {
+        "id": "claim-source-traceable",
+        "statement": "The publishable source state is represented by a deterministic content-addressed manifest.",
+        "status": "verified",
+        "evidence_refs": [
+          "evidence-source-manifest"
+        ],
+        "test_refs": [
+          "test-source-manifest"
+        ],
+        "constraint_refs": [
+          "constraint-proof-integrity"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "evidence-unit-tests",
+      "type": "test-output",
+      "description": "Final same-workspace test receipt.",
+      "captured_at": "2026-08-08T14:45:41Z",
+      "path": "proof/evidence/unit-tests.txt",
+      "producer": "python-unittest",
+      "sha256": "58b2db0c006976db5cf8ae154c853b0a2b50bfd8fd34ade9ec17124230b20c9f",
+      "size": 277
+    },
+    {
+      "id": "evidence-clean-rerun",
+      "type": "test-output",
+      "description": "Two cold validations and one same-workspace repeat.",
+      "captured_at": "2026-08-08T14:46:03Z",
+      "path": "proof/evidence/clean-rerun.txt",
+      "producer": "release-verifier",
+      "sha256": "868764acfba602e202f4d5bb3f251fbd8c0537680e1d45ee5ace044e3c1fec64",
+      "size": 518
+    },
+    {
+      "id": "evidence-clean-install",
+      "type": "test-output",
+      "description": "Fresh installation and external consumer round-trip.",
+      "captured_at": "2026-08-08T14:46:25Z",
+      "path": "proof/evidence/clean-install.txt",
+      "producer": "pip-and-cli",
+      "sha256": "5f6879d0e5a296de5aa6160fb5e3a84d4a288c9b8825bff5428d6aaa3fe4d674",
+      "size": 882
+    },
+    {
+      "id": "evidence-privacy-scan",
+      "type": "test-output",
+      "description": "Tracked publication privacy and secret scan.",
+      "captured_at": "2026-08-08T14:46:40Z",
+      "path": "proof/evidence/privacy-scan.txt",
+      "producer": "git-grep",
+      "sha256": "8f86008ebab912804c4e515a1689b58dd1b18746a73d0943ab2b799bddd306d6",
+      "size": 371
+    },
+    {
+      "id": "evidence-skill-validation",
+      "type": "test-output",
+      "description": "Portable Agent Skill structure validation receipt.",
+      "captured_at": "2026-08-08T14:46:40Z",
+      "path": "proof/evidence/skill-validation.txt",
+      "producer": "skill-validator",
+      "sha256": "1f8751e266ad94307e72065a30a6e5addfb434541d7e6fbdd8bb108d83339113",
+      "size": 479
+    },
+    {
+      "id": "evidence-source-manifest",
+      "type": "artifact",
+      "description": "Deterministic SHA-256 manifest for 43 publishable source files.",
+      "captured_at": "2026-08-08T14:45:15Z",
+      "path": "proof/source-manifest.sha256",
+      "producer": "source-manifest",
+      "sha256": "1855a469e20041c5e6a2c14bbe1c5f7c07515e4f876cf902b960e8dd44f913b8",
+      "size": 4038
+    }
+  ],
+  "tests": [
+    {
+      "id": "test-unit-suite",
+      "name": "Behavior and integration suite",
+      "status": "pass",
+      "mandatory": true,
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m unittest discover -s tests -q",
+      "started_at": "2026-08-08T14:45:40Z",
+      "finished_at": "2026-08-08T14:45:41Z",
+      "exit_code": 0,
+      "evidence_refs": [
+        "evidence-unit-tests"
+      ],
+      "oracle": {
+        "kind": "hand-derived-behavior-suite",
+        "independent": true,
+        "description": "Expected values and negative mutations are specified independently of production control flow."
+      }
+    },
+    {
+      "id": "test-clean-rerun",
+      "name": "Two cold validations and same-workspace repeat",
+      "status": "pass",
+      "mandatory": true,
+      "command": "run test suite in two fresh git archives and repeat in place",
+      "started_at": "2026-08-08T14:46:01Z",
+      "finished_at": "2026-08-08T14:46:03Z",
+      "exit_code": 0,
+      "evidence_refs": [
+        "evidence-clean-rerun"
+      ],
+      "oracle": {
+        "kind": "clean-state-repeatability",
+        "independent": true,
+        "description": "Fresh source copies prevent stale workspace state from satisfying the suite."
+      }
+    },
+    {
+      "id": "test-clean-install",
+      "name": "Isolated installation and consumer invocation",
+      "status": "pass",
+      "mandatory": true,
+      "command": "pip install --no-deps <fresh-source-copy>; invoke CLI from outside source tree",
+      "started_at": "2026-08-08T14:46:17Z",
+      "finished_at": "2026-08-08T14:46:25Z",
+      "exit_code": 0,
+      "evidence_refs": [
+        "evidence-clean-install"
+      ],
+      "oracle": {
+        "kind": "external-consumer-round-trip",
+        "independent": true,
+        "description": "A clean installed console entry point validates a pre-sealed example from outside the source tree."
+      }
+    },
+    {
+      "id": "test-privacy-scan",
+      "name": "Publication privacy scan",
+      "status": "pass",
+      "mandatory": true,
+      "command": "scan tracked text and paths for forbidden brand, private paths, credential patterns, and generated files",
+      "started_at": "2026-08-08T14:46:40Z",
+      "finished_at": "2026-08-08T14:46:40Z",
+      "exit_code": 0,
+      "evidence_refs": [
+        "evidence-privacy-scan"
+      ],
+      "oracle": {
+        "kind": "negative-pattern-scan",
+        "independent": true,
+        "description": "The scan criteria are specified as forbidden publication invariants."
+      }
+    },
+    {
+      "id": "test-skill-format",
+      "name": "Portable skill format validation",
+      "status": "pass",
+      "mandatory": true,
+      "command": "quick_validate.py skill/open-verify",
+      "started_at": "2026-08-08T14:46:40Z",
+      "finished_at": "2026-08-08T14:46:40Z",
+      "exit_code": 0,
+      "evidence_refs": [
+        "evidence-skill-validation"
+      ],
+      "oracle": {
+        "kind": "skill-format-validator",
+        "independent": true,
+        "description": "A separate format validator checks frontmatter and naming rules."
+      }
+    },
+    {
+      "id": "test-source-manifest",
+      "name": "Deterministic source manifest",
+      "status": "pass",
+      "mandatory": true,
+      "command": "python3 scripts/source_manifest.py . --output proof/source-manifest.sha256",
+      "started_at": "2026-08-08T14:45:15Z",
+      "finished_at": "2026-08-08T14:45:15Z",
+      "exit_code": 0,
+      "evidence_refs": [
+        "evidence-source-manifest"
+      ],
+      "oracle": {
+        "kind": "content-addressed-manifest",
+        "independent": true,
+        "description": "The manifest test fixes expected ordering and excludes generated state."
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "id": "constraint-source-locked",
+      "statement": "Acceptance runs use committed source and clean archives rather than untracked implementation state.",
+      "status": "satisfied",
+      "evidence_refs": [
+        "evidence-clean-rerun",
+        "evidence-source-manifest"
+      ]
+    },
+    {
+      "id": "constraint-zero-runtime-dependencies",
+      "statement": "The installed CLI has zero third-party runtime dependencies.",
+      "status": "satisfied",
+      "evidence_refs": [
+        "evidence-clean-install"
+      ]
+    },
+    {
+      "id": "constraint-no-private-data",
+      "statement": "Tracked publication content contains no private absolute paths or credential-like values.",
+      "status": "satisfied",
+      "evidence_refs": [
+        "evidence-privacy-scan"
+      ]
+    },
+    {
+      "id": "constraint-portable-skill",
+      "statement": "The skill follows the open skill folder and frontmatter contract without product-specific metadata.",
+      "status": "satisfied",
+      "evidence_refs": [
+        "evidence-skill-validation",
+        "evidence-privacy-scan"
+      ]
+    },
+    {
+      "id": "constraint-proof-integrity",
+      "statement": "Release evidence and trace events are content-addressed and the final bundle is sealed.",
+      "status": "satisfied",
+      "evidence_refs": [
+        "evidence-source-manifest",
+        "evidence-unit-tests"
+      ]
+    }
+  ],
+  "confidence": {
+    "level": "medium",
+    "score": 0.8,
+    "rationale": "All scoped local gates pass with complete coverage and independent invariants; cross-version CI and fresh-agent behavioral sampling remain pending external checks.",
+    "factors": [
+      "complete-local-coverage",
+      "clean-reruns",
+      "independent-oracles",
+      "two-external-checks-pending"
+    ],
+    "coverage": {
+      "claims_supported": 4,
+      "claims_total": 4,
+      "mandatory_tests_passed": 6,
+      "mandatory_tests_total": 6,
+      "constraints_satisfied": 5,
+      "constraints_total": 5
+    }
+  },
+  "trace": {
+    "run_id": "run-open-verify-release",
+    "created_at": "2026-08-08T14:45:15Z",
+    "producer": {
+      "name": "open-verify-release-verifier",
+      "version": "0.1.0"
+    },
+    "events": [
+      {
+        "sequence": 1,
+        "timestamp": "2026-08-08T14:45:41Z",
+        "actor": "test-runner",
+        "action": "completed behavior and integration suite",
+        "input_refs": [
+          "constraint-source-locked"
+        ],
+        "output_refs": [
+          "evidence-unit-tests",
+          "test-unit-suite"
+        ],
+        "previous_hash": null,
+        "event_hash": "6501cc6cf4a3c66695d80bcd56a2a96107f446dd9f6b63f09ecf02a27fa4afdc"
+      },
+      {
+        "sequence": 2,
+        "timestamp": "2026-08-08T14:46:03Z",
+        "actor": "clean-state-verifier",
+        "action": "completed two cold validations and same-workspace repeat",
+        "input_refs": [
+          "evidence-unit-tests"
+        ],
+        "output_refs": [
+          "evidence-clean-rerun",
+          "test-clean-rerun"
+        ],
+        "previous_hash": "6501cc6cf4a3c66695d80bcd56a2a96107f446dd9f6b63f09ecf02a27fa4afdc",
+        "event_hash": "0b27636305ae4cb34ca49cca0a81d1eafeed5bfcd4c6db956a8d5c7229f99dbb"
+      },
+      {
+        "sequence": 3,
+        "timestamp": "2026-08-08T14:46:25Z",
+        "actor": "installation-verifier",
+        "action": "installed clean source and completed external CLI round-trip",
+        "input_refs": [
+          "constraint-zero-runtime-dependencies"
+        ],
+        "output_refs": [
+          "evidence-clean-install",
+          "test-clean-install"
+        ],
+        "previous_hash": "0b27636305ae4cb34ca49cca0a81d1eafeed5bfcd4c6db956a8d5c7229f99dbb",
+        "event_hash": "1d896b1d1cc0adbf53c921fdb260f9402a6c43b570ce49242842d6e39daaae4f"
+      },
+      {
+        "sequence": 4,
+        "timestamp": "2026-08-08T14:46:40Z",
+        "actor": "publication-verifier",
+        "action": "completed privacy and skill-format gates",
+        "input_refs": [
+          "constraint-no-private-data",
+          "constraint-portable-skill"
+        ],
+        "output_refs": [
+          "evidence-privacy-scan",
+          "evidence-skill-validation",
+          "test-privacy-scan",
+          "test-skill-format"
+        ],
+        "previous_hash": "1d896b1d1cc0adbf53c921fdb260f9402a6c43b570ce49242842d6e39daaae4f",
+        "event_hash": "798bb51e9c4a32810d34792e8ffe8e5fca9a6b29b635b316a50dcdafdef0c3b5"
+      },
+      {
+        "sequence": 5,
+        "timestamp": "2026-08-08T14:46:40Z",
+        "actor": "release-verifier",
+        "action": "froze deterministic source manifest",
+        "input_refs": [
+          "constraint-proof-integrity"
+        ],
+        "output_refs": [
+          "evidence-source-manifest",
+          "test-source-manifest",
+          "claim-source-traceable"
+        ],
+        "previous_hash": "798bb51e9c4a32810d34792e8ffe8e5fca9a6b29b635b316a50dcdafdef0c3b5",
+        "event_hash": "527c8be413c7acb18360e6c3a67b3b4efdd9749aa9b5a2a89c9a84644eb670cf"
+      }
+    ]
+  },
+  "limitations": [
+    "Local execution covered Python 3.14; the configured Python 3.10, 3.12, and 3.13 CI matrix has not run on the remote host.",
+    "The skill ships six behavioral evaluation cases, but fresh-agent sampling was not executed in this local release run."
+  ],
+  "integrity": {
+    "sealed_at": "2026-08-08T14:50:57Z",
+    "bundle_hash": "cc1b736f36454d8d9fbca7d84ab266386bf6a4ea665f8d137b69f6c357f8c749"
+  }
+}

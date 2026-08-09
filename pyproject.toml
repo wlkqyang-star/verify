@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-verify"
+version = "0.1.0"
+description = "Proof-carrying AI outputs with evidence, tests, constraints, confidence, and traceability"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+  { name = "Open Verify Contributors" }
+]
+keywords = ["ai", "agents", "verification", "evidence", "provenance", "audit"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Software Development :: Quality Assurance"
+]
+
+[project.urls]
+Documentation = "https://github.com/open-verify/open-verify#readme"
+Issues = "https://github.com/open-verify/open-verify/issues"
+
+[project.scripts]
+open-verify = "open_verify.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

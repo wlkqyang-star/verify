@@ -1,0 +1,10 @@
+Open Verify publication privacy receipt
+started_at: 2026-08-08T14:46:40Z
+finished_at: 2026-08-08T14:46:40Z
+scope: all Git-tracked public text and paths
+forbidden_brand: PASS, 0 matches
+private_absolute_paths: PASS, 0 matches
+credential_like_tokens: PASS, 0 matches
+tracked_caches_or_build_outputs: PASS, 0 matches
+working_tree_before_proof_generation: clean
+status: PASS

@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "subject": {"name": "dangling-reference", "version": "1"},
+  "result": {
+    "decision": "INCONCLUSIVE",
+    "summary": "The claim points to missing evidence.",
+    "claims": [{
+      "id": "claim-ready",
+      "statement": "The artifact is ready.",
+      "status": "unresolved",
+      "evidence_refs": ["evidence-missing"],
+      "test_refs": [],
+      "constraint_refs": []
+    }]
+  },
+  "evidence": [],
+  "tests": [],
+  "constraints": [],
+  "confidence": {
+    "level": "insufficient",
+    "score": 0,
+    "rationale": "The evidence reference does not resolve.",
+    "factors": ["missing-evidence"],
+    "coverage": {
+      "claims_supported": 0,
+      "claims_total": 1,
+      "mandatory_tests_passed": 0,
+      "mandatory_tests_total": 0,
+      "constraints_satisfied": 0,
+      "constraints_total": 0
+    }
+  },
+  "trace": {
+    "run_id": "run-dangling-reference",
+    "created_at": "2026-08-08T13:00:00Z",
+    "producer": {"name": "example", "version": "1"},
+    "events": []
+  },
+  "limitations": ["Evidence is missing."],
+  "integrity": {}
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "subject": {"name": "path-traversal", "version": "1"},
+  "result": {
+    "decision": "INCONCLUSIVE",
+    "summary": "The evidence path escapes the verification root.",
+    "claims": [{
+      "id": "claim-ready",
+      "statement": "The artifact is ready.",
+      "status": "unresolved",
+      "evidence_refs": ["evidence-outside-root"],
+      "test_refs": [],
+      "constraint_refs": []
+    }]
+  },
+  "evidence": [{
+    "id": "evidence-outside-root",
+    "type": "other",
+    "description": "Unsafe example path.",
+    "captured_at": "2026-08-08T13:00:00Z",
+    "path": "../outside.txt"
+  }],
+  "tests": [],
+  "constraints": [],
+  "confidence": {
+    "level": "insufficient",
+    "score": 0,
+    "rationale": "The evidence path is unsafe.",
+    "factors": ["unsafe-path"],
+    "coverage": {
+      "claims_supported": 0,
+      "claims_total": 1,
+      "mandatory_tests_passed": 0,
+      "mandatory_tests_total": 0,
+      "constraints_satisfied": 0,
+      "constraints_total": 0
+    }
+  },
+  "trace": {
+    "run_id": "run-path-traversal",
+    "created_at": "2026-08-08T13:00:00Z",
+    "producer": {"name": "example", "version": "1"},
+    "events": []
+  },
+  "limitations": ["Evidence is outside the allowed root."],
+  "integrity": {}
+}

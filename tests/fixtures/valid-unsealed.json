@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "subject": {
+    "name": "example-analysis",
+    "version": "0.1.0"
+  },
+  "result": {
+    "decision": "INCONCLUSIVE",
+    "summary": "The draft has not collected execution evidence.",
+    "claims": [
+      {
+        "id": "claim-analysis-ready",
+        "statement": "The analysis is ready for release.",
+        "status": "unresolved",
+        "evidence_refs": [],
+        "test_refs": ["test-release-check"],
+        "constraint_refs": ["constraint-public-data-only"]
+      }
+    ]
+  },
+  "evidence": [],
+  "tests": [
+    {
+      "id": "test-release-check",
+      "name": "Release acceptance",
+      "status": "invalid",
+      "mandatory": true,
+      "command": "python -m unittest discover -s tests -v",
+      "started_at": "2026-08-08T13:00:00Z",
+      "finished_at": "2026-08-08T13:00:01Z",
+      "evidence_refs": [],
+      "oracle": {
+        "kind": "test-suite",
+        "independent": false,
+        "description": "The acceptance suite has not run."
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "id": "constraint-public-data-only",
+      "statement": "Use only public data.",
+      "status": "unknown",
+      "evidence_refs": []
+    }
+  ],
+  "confidence": {
+    "level": "insufficient",
+    "score": 0.1,
+    "rationale": "No execution evidence is available.",
+    "factors": ["draft-state"],
+    "coverage": {
+      "claims_supported": 0,
+      "claims_total": 1,
+      "mandatory_tests_passed": 0,
+      "mandatory_tests_total": 1,
+      "constraints_satisfied": 0,
+      "constraints_total": 1
+    }
+  },
+  "trace": {
+    "run_id": "run-example-draft",
+    "created_at": "2026-08-08T13:00:00Z",
+    "producer": {
+      "name": "example-agent",
+      "version": "1.0"
+    },
+    "events": []
+  },
+  "limitations": [
+    "No execution evidence has been collected."
+  ],
+  "integrity": {}
+}

@@ -1,0 +1,11 @@
+Open Verify clean-state repeatability receipt
+started_at: 2026-08-08T14:46:01Z
+finished_at: 2026-08-08T14:46:03Z
+source: git archive of commit e4e8832
+method: two independent temporary source copies; no caches or prior outputs
+command: PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m unittest discover -s tests -q
+cold_run_1: PASS, 32 tests, 0 failures, 0 errors
+cold_run_2: PASS, 32 tests, 0 failures, 0 errors
+same_workspace_repeat: PASS, 32 tests, 0 failures, 0 errors
+temporary_state_removed: yes
+status: PASS

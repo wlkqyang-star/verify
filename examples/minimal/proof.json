@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "subject": {
+    "name": "minimal-example",
+    "version": "1.0.0",
+    "description": "A minimal arithmetic acceptance example."
+  },
+  "result": {
+    "decision": "PASS",
+    "summary": "The arithmetic contract passed its independent check.",
+    "claims": [
+      {
+        "id": "claim-arithmetic-correct",
+        "statement": "Two plus two equals four.",
+        "status": "verified",
+        "evidence_refs": [
+          "evidence-arithmetic-check"
+        ],
+        "test_refs": [
+          "test-arithmetic-check"
+        ],
+        "constraint_refs": [
+          "constraint-integer-arithmetic"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "evidence-arithmetic-check",
+      "type": "test-output",
+      "description": "Raw receipt from an independently specified arithmetic assertion.",
+      "captured_at": "2026-08-08T13:00:01Z",
+      "path": "evidence/check.txt",
+      "producer": "python",
+      "sha256": "e4f0af7d647542cb882df9e3da60b26a2459a805e101cafc792086b5b50fd6ce",
+      "size": 65
+    }
+  ],
+  "tests": [
+    {
+      "id": "test-arithmetic-check",
+      "name": "Independent arithmetic assertion",
+      "status": "pass",
+      "mandatory": true,
+      "command": "python -c \"assert 2 + 2 == 4\"",
+      "started_at": "2026-08-08T13:00:00Z",
+      "finished_at": "2026-08-08T13:00:01Z",
+      "exit_code": 0,
+      "evidence_refs": [
+        "evidence-arithmetic-check"
+      ],
+      "oracle": {
+        "kind": "literal-invariant",
+        "independent": true,
+        "description": "The expected integer value was specified independently of the proof bundle validator."
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "id": "constraint-integer-arithmetic",
+      "statement": "Use exact integer arithmetic without floating-point approximation.",
+      "status": "satisfied",
+      "evidence_refs": [
+        "evidence-arithmetic-check"
+      ]
+    }
+  ],
+  "confidence": {
+    "level": "high",
+    "score": 0.99,
+    "rationale": "The single exact claim, mandatory test, and constraint are fully covered by an independent literal invariant.",
+    "factors": [
+      "complete-coverage",
+      "exact-invariant",
+      "independent-oracle"
+    ],
+    "coverage": {
+      "claims_supported": 1,
+      "claims_total": 1,
+      "mandatory_tests_passed": 1,
+      "mandatory_tests_total": 1,
+      "constraints_satisfied": 1,
+      "constraints_total": 1
+    }
+  },
+  "trace": {
+    "run_id": "run-minimal-example",
+    "created_at": "2026-08-08T13:00:00Z",
+    "producer": {
+      "name": "example-verifier",
+      "version": "1.0"
+    },
+    "events": [
+      {
+        "sequence": 1,
+        "timestamp": "2026-08-08T13:00:01Z",
+        "actor": "example-verifier",
+        "action": "recorded independent arithmetic receipt",
+        "input_refs": [
+          "constraint-integer-arithmetic"
+        ],
+        "output_refs": [
+          "evidence-arithmetic-check",
+          "test-arithmetic-check"
+        ],
+        "previous_hash": null,
+        "event_hash": "4f57d1aaa0b3d1ec3085b11a3ae2736dc08b5079e874f70156b5c380f106348c"
+      }
+    ]
+  },
+  "limitations": [],
+  "integrity": {
+    "sealed_at": "2026-08-08T14:33:07Z",
+    "bundle_hash": "7d5bf470a3043f8e39070047bfbe9ae6822dbe6fcb509c2def980e744fb1149d"
+  }
+}

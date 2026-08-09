@@ -1,0 +1,10 @@
+Open Verify unit and integration test receipt
+started_at: 2026-08-08T14:45:40Z
+finished_at: 2026-08-08T14:45:41Z
+command: PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m unittest discover -s tests -q
+python: 3.14.5
+tests: 32
+failures: 0
+errors: 0
+exit_code: 0
+status: PASS

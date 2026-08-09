@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-verify:proof:v1",
+  "title": "Open Verify Proof Bundle v1",
+  "description": "A machine-checkable result with evidence, tests, constraints, confidence, and traceability.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "subject",
+    "result",
+    "evidence",
+    "tests",
+    "constraints",
+    "confidence",
+    "trace",
+    "limitations",
+    "integrity"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "subject": { "$ref": "#/$defs/subject" },
+    "result": { "$ref": "#/$defs/result" },
+    "evidence": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/evidence" }
+    },
+    "tests": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/test" }
+    },
+    "constraints": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/constraint" }
+    },
+    "confidence": { "$ref": "#/$defs/confidence" },
+    "trace": { "$ref": "#/$defs/trace" },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "integrity": { "$ref": "#/$defs/integrity" }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "stringRefs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/identifier" }
+    },
+    "decision": {
+      "enum": ["PASS", "FAIL", "INCONCLUSIVE"]
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "artifact": { "type": "string", "minLength": 1 },
+        "digest": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "summary", "claims"],
+      "properties": {
+        "decision": { "$ref": "#/$defs/decision" },
+        "summary": { "type": "string", "minLength": 1 },
+        "claims": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/claim" }
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "statement",
+        "status",
+        "evidence_refs",
+        "test_refs",
+        "constraint_refs"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "statement": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["verified", "rejected", "unresolved"] },
+        "evidence_refs": { "$ref": "#/$defs/stringRefs" },
+        "test_refs": { "$ref": "#/$defs/stringRefs" },
+        "constraint_refs": { "$ref": "#/$defs/stringRefs" }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "description", "captured_at"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "type": {
+          "enum": ["test-output", "artifact", "measurement", "source", "log", "other"]
+        },
+        "description": { "type": "string", "minLength": 1 },
+        "captured_at": { "$ref": "#/$defs/timestamp" },
+        "path": { "type": "string", "minLength": 1 },
+        "uri": { "type": "string", "format": "uri" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "size": { "type": "integer", "minimum": 0 },
+        "producer": { "type": "string", "minLength": 1 }
+      },
+      "oneOf": [
+        { "required": ["path"], "not": { "required": ["uri"] } },
+        { "required": ["uri"], "not": { "required": ["path"] } }
+      ],
+      "dependentRequired": {
+        "sha256": ["size"],
+        "size": ["sha256"]
+      }
+    },
+    "test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "status",
+        "mandatory",
+        "started_at",
+        "finished_at",
+        "evidence_refs",
+        "oracle"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "name": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["pass", "fail", "invalid", "not_run"] },
+        "mandatory": { "type": "boolean" },
+        "command": { "type": "string" },
+        "started_at": { "$ref": "#/$defs/timestamp" },
+        "finished_at": { "$ref": "#/$defs/timestamp" },
+        "exit_code": { "type": "integer" },
+        "evidence_refs": { "$ref": "#/$defs/stringRefs" },
+        "oracle": { "$ref": "#/$defs/oracle" }
+      }
+    },
+    "oracle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "independent", "description"],
+      "properties": {
+        "kind": { "type": "string", "minLength": 1 },
+        "independent": { "type": "boolean" },
+        "description": { "type": "string", "minLength": 1 }
+      }
+    },
+    "constraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "statement", "status", "evidence_refs"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "statement": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["satisfied", "violated", "unknown"] },
+        "evidence_refs": { "$ref": "#/$defs/stringRefs" }
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "rationale", "factors", "coverage"],
+      "properties": {
+        "level": { "enum": ["high", "medium", "low", "insufficient"] },
+        "score": { "type": "number", "minimum": 0, "maximum": 1 },
+        "rationale": { "type": "string", "minLength": 1 },
+        "factors": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "claims_supported",
+            "claims_total",
+            "mandatory_tests_passed",
+            "mandatory_tests_total",
+            "constraints_satisfied",
+            "constraints_total"
+          ],
+          "properties": {
+            "claims_supported": { "type": "integer", "minimum": 0 },
+            "claims_total": { "type": "integer", "minimum": 0 },
+            "mandatory_tests_passed": { "type": "integer", "minimum": 0 },
+            "mandatory_tests_total": { "type": "integer", "minimum": 0 },
+            "constraints_satisfied": { "type": "integer", "minimum": 0 },
+            "constraints_total": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run_id", "created_at", "producer", "events"],
+      "properties": {
+        "run_id": { "$ref": "#/$defs/identifier" },
+        "created_at": { "$ref": "#/$defs/timestamp" },
+        "producer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "version"],
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "version": { "type": "string", "minLength": 1 }
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/event" }
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sequence",
+        "timestamp",
+        "actor",
+        "action",
+        "input_refs",
+        "output_refs",
+        "previous_hash",
+        "event_hash"
+      ],
+      "properties": {
+        "sequence": { "type": "integer", "minimum": 1 },
+        "timestamp": { "$ref": "#/$defs/timestamp" },
+        "actor": { "type": "string", "minLength": 1 },
+        "action": { "type": "string", "minLength": 1 },
+        "input_refs": { "$ref": "#/$defs/stringRefs" },
+        "output_refs": { "$ref": "#/$defs/stringRefs" },
+        "previous_hash": {
+          "oneOf": [
+            { "$ref": "#/$defs/sha256" },
+            { "type": "null" }
+          ]
+        },
+        "event_hash": {
+          "oneOf": [
+            { "$ref": "#/$defs/sha256" },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bundle_hash": { "$ref": "#/$defs/sha256" },
+        "sealed_at": { "$ref": "#/$defs/timestamp" }
+      },
+      "dependentRequired": {
+        "bundle_hash": ["sealed_at"],
+        "sealed_at": ["bundle_hash"]
+      }
+    }
+  }
+}

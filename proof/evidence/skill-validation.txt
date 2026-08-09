@@ -1,0 +1,14 @@
+Open Verify Agent Skill format receipt
+started_at: 2026-08-08T14:46:40Z
+finished_at: 2026-08-08T14:46:40Z
+validator: skill-creator quick_validate.py
+skill_path: skill/open-verify
+word_count: 495
+result: Skill is valid!
+exit_code: 0
+status: PASS
+
+Behavioral evaluation note:
+- Six pressure/success cases ship in evals/cases.json.
+- Deterministic negative proof fixtures are executed by the test suite.
+- Fresh-agent behavioral sampling was not executed in this local release run.
